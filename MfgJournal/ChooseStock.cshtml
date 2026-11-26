@@ -1,0 +1,357 @@
+﻿﻿@model ERPEntities.ItemMovement
+@{
+    ViewBag.Title = "ChooseStock";
+    Layout = "~/Views/Shared/_SwipfeMaster.cshtml";
+}
+
+<style>
+    #label {
+        font-size: 15px;
+        color: #0077B3;
+        font-weight: 500
+    }
+
+    .input-text-box {
+        border-radius: 10px;
+        box-shadow: inset 2px 2px 5px gray;
+        height: 25px;
+    }
+
+    .stock-card {
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        padding: 15px;
+        background: #ffffff;
+        margin-bottom: 25px;
+        margin-right: 120px;
+    }
+
+    /*.serial-item {
+        display: inline-block;
+        margin-right: 10px;
+        background: #eef2ff;
+        padding: 6px 10px;
+        border-radius: 4px;
+        font-size: 14px;
+        border-left: 4px solid #4a6cf7;
+        white-space: nowrap;
+    }*/
+
+    /*.panel .panel-body .table tr td {
+        background-color: #e5e6eb;
+        border-right: 2px solid #fff;
+        border-top: 5px solid #fff;
+    }
+
+    .panel .panel-body .table tr th {
+        border-bottom: 5px solid #fff;
+    }
+
+    table td {
+        font-size: 13px;
+    }
+
+    .panel .panel-body .table tr td:hover {
+        background-color: floralwhite;
+    }*/
+
+    .serial-item {
+        padding: 6px 10px;
+        margin: 2px 2px;
+        background: #eef2ff;
+        border-radius: 4px;
+        font-size: 14px;
+        /* border-left: 4px solid #4a6cf7;*/
+    }
+
+        .serial-item label {
+            color: black
+        }
+
+
+    .section-title {
+        font-weight: 600;
+        border-left: 4px solid #007bff;
+        padding-left: 10px;
+        margin-bottom: 20px;
+    }
+
+    .btn-custom-primary {
+        background: linear-gradient(45deg, #007bff, #0056d6);
+        color: white;
+        border: none;
+    }
+
+        .btn-custom-primary:hover {
+            background: linear-gradient(45deg, #0056d6, #0040a8);
+            color: white;
+        }
+
+    .route-path1 {
+        cursor: pointer;
+        clip-path: polygon(0% 0%, 90% 0%, 100% 50%, 90% 100%, 0% 100%);
+        background-color: #003399;
+        color: white;
+        padding: 5px 15px 5px 5px
+    }
+
+    .route-path2 {
+        cursor: pointer;
+        color: white;
+        clip-path: polygon(93% 0%, 100% 50%, 93% 100%, 0% 100%, 7% 50%, 0% 0%);
+        background-color: #003399;
+        padding: 5px 15px 5px 15px;
+    }
+
+    .route-path3 {
+        cursor: pointer;
+        color: white;
+        clip-path: polygon(90% 0%, 100% 50%, 90% 100%, 0% 100%, 10% 50%, 0% 0%);
+        background-color: #003399;
+        padding: 5px 15px 5px 15px;
+    }
+
+    .cross-btn {
+        font-size: 30px;
+        cursor: pointer;
+        color: midnightblue;
+        position: absolute;
+        /* top: 78px;*/
+        /*  right: 50px;*/
+        left: 83%
+    }
+</style>
+
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+<link href="~/Content/ERPStyle.css" rel="stylesheet" type="text/css" />
+
+
+
+<div class="container ">
+    <div class="row clearfix">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="d-flex" style="margin-top:-20px">
+                <h4 class="route-path1">Inventory </h4>
+
+                @*<h4 class="route-path2 " onclick="location.href='@Url.Action("Index","Approval")'">Approved SO</h4>*@
+                <h4 class="route-path2 " onclick="location.href='@Url.Action("Index","Approval")'">Approved SO</h4>
+                <h4 class="route-path3 ">Available Stock</h4>
+            </div>
+            <br />
+
+            <div class="stock-card">
+                @*<h3 class="font-weight-bold text-center main-heading"> Available Stock Found</h3>*@
+                <div class="panel panel-default outer-main-container">
+                    <div class=" main-heading">
+                        <div class=" d-flex pr-5">
+                            <i class="material-icons" style="font-size: 32px; margin-right: 10px;">feed</i>
+                            Available Stock Found
+                            <i class="material-icons cross-btn" onclick="location.href='@Url.Action("Index","Approval")'">cancel</i>
+                            @*<h4>Bill Of Material Creation</h4>*@
+                        </div>
+                    </div>
+
+
+                    <div class="row form-group" style=" margin-left: 10px; margin-top:2%">
+                        @*<div class="col-md-6">*@
+                        <div class="col-md-12 col-lg-12">
+                            <label id="label">Item Name: </label><span><strong>@ViewBag.ItemName</strong></span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row form-group" style=" margin-left: 10px; margin-top: -2%">
+                        <div class="col-md-4 col-lg-3">
+                            <label id="label">Requested Qty:</label><span><strong>@ViewBag.RequestedQty</strong></span>
+
+                        </div>
+                        <div class="col-md-4  col-lg-3">
+                            <label id="label">Available Stock:</label><span><strong>@ViewBag.AvailableStock</strong></span>
+                        </div>
+
+                        <div class="col-md-4 col-lg-4">
+                            <div class="d-flex align-items-center flex-wrap gap-2">
+
+                                <label id="label" class="me-2 mb-0">
+                                    <i class="fas fa-hand-pointer"></i> Select Quantity to Issue:
+                                </label>
+
+                                @if (ViewBag.RequestedQty < ViewBag.AvailableStock)
+                                {
+                                    <input type="number" id="IssueQty" value="@ViewBag.RequestedQty"
+                                           max="@ViewBag.RequestedQty" min="0"
+                                           class="form-control input-text-box"
+                                           style="width:120px;" />
+                                }
+                                else
+                                {
+                                    <input type="number" id="IssueQty" value="@ViewBag.AvailableStock"
+                                           max="@ViewBag.AvailableStock" min="0"
+                                           class="form-control"
+                                           style="width:120px;" />
+                                }
+
+                            </div>
+                        </div>
+                        @*</div>*@
+
+                    </div>
+
+                    <div class="row form-group" style=" margin-left: 10px; margin-top: -2%">
+
+                        @*<div class="col-md-6">*@
+                        <div class="col-lg-12">
+
+                            <!-- Title -->
+                            <label id="label"><b>Serial Numbers:</b></label>
+
+                            <!-- Serial List Box -->
+                            <div class="serial-box flex-grow-1" style="min-width:240px;">
+                                <ul id="serialList" class="list-unstyled m-0 p-0 d-flex flex-wrap gap-2">
+                                    @foreach (var serial in ViewBag.SerialNumbers)
+                                    {
+                                        @*<li class="serial-item">@serial</li>*@
+                                        <li class="serial-item">
+                                            <label>
+                                                <input type="checkbox" class="serial-check" value="@serial" />
+                                                @serial
+                                            </label>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+
+                        </div>
+                        @*</div>*@
+
+                    </div>
+
+                    <div class="form-group row text-center">
+                        <div class="col-md-2 col-lg-2 ">
+                            <input type="button" value="Sumbit" class=" btn btn-success btn-round create-bttn custo-inner" style="outline:none" onclick="submitStockQty();" />
+                        </div>
+                        <div class="col-md-2 col-lg-2 ">
+                            <input type="button" value="Continue Without Stock" class=" btn btn-success btn-round create-bttn custo-inner" style="outline:none" onclick="location.href='@Url.Action("Create", new { sono = ViewBag.SalesOrderNo, itemName = ViewBag.ItemName, quantity = ViewBag.RequestedQty, itemId = ViewBag.ItemId, value="stock" })'">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    function getSelectedSerials() {
+
+        let selected = [];
+
+        $(".serial-check:checked").each(function () {
+            selected.push($(this).val());
+        });
+
+        return selected;
+    }
+
+    //function updateSerialList() {
+    //    let qty = parseInt(document.getElementById("IssueQty").value);
+    //    let serialItems = document.querySelectorAll(".serial-item");
+
+    //    serialItems.forEach((item, index) => {
+    //        item.style.display = index < qty ? "list-item" : "none";
+    //    });
+    //}
+
+    //document.getElementById("IssueQty").addEventListener("input", updateSerialList);
+
+    //updateSerialList();
+
+
+    function getSerialRange(qty) {
+
+        let serials = Array.from(document.querySelectorAll(".serial-item"))
+            .map(x => x.innerText);
+
+        let startSerial = "";
+        let endSerial = "";
+
+        if (qty > 0 && serials.length > 0) {
+            startSerial = serials[0];
+            endSerial = serials[qty - 1];
+        }
+        return { startSerial, endSerial };
+    }
+
+
+   @*function submitStockQty() {
+
+    var qty = parseInt($("#IssueQty").val());
+       var range = getSerialRange(qty);
+
+    $.ajax({
+        url: '@Url.Action("SubmitStock", "MfgJournal")',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            ItemTypeNo: '@ViewBag.SalesOrderNo',
+            ItemName: '@ViewBag.ItemName',
+            InQty: qty,
+            ItemId: '@ViewBag.ItemId',
+            StartSerialNo: range.startSerial,
+            EndSerialNo: range.endSerial
+        }),
+        success: function (response) {
+            alert("Saved successfully!");
+            window.location.href = '@Url.Action("Index", "MfgJournal")';
+        },
+        error: function (xhr, status, error) {
+            alert("Error: " + error);
+        }
+    });
+
+    }*@
+
+    function submitStockQty() {
+
+    var qty = parseInt($("#IssueQty").val());
+    var selectedSerials = getSelectedSerials();
+
+    if (selectedSerials.length === 0) {
+        alert("Please select at least one serial number.");
+        return;
+    }
+
+    if (selectedSerials.length != qty) {
+        alert("Selected serial count must match Issue Quantity.");
+        return;
+    }
+
+    var startSerial = selectedSerials[0];
+    var endSerial = selectedSerials[selectedSerials.length - 1];
+
+    $.ajax({
+        url: '@Url.Action("SubmitStock", "MfgJournal")',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            ItemTypeNo: '@ViewBag.SalesOrderNo',
+            ItemName: '@ViewBag.ItemName',
+            InQty: qty,
+            ItemId: '@ViewBag.ItemId',
+            StartSerialNo: startSerial,
+            EndSerialNo: endSerial,
+            SerialNumbers: selectedSerials
+        }),
+        success: function (response) {
+            alert("Saved successfully!");
+            window.location.href = '@Url.Action("Index", "MfgJournal")';
+        },
+        error: function (xhr, status, error) {
+            alert("Error: " + error);
+        }
+    });
+}
+
+</script>

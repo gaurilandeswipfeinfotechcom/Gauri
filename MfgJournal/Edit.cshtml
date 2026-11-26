@@ -1,0 +1,1396 @@
+﻿﻿@model ERPEntities.ItemMovement
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_SwipfeMaster.cshtml";
+}
+
+<!-- Bootstrap JS -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.10.0.min.js" type="text/javascript"></script>
+<script src="http://ajax.aspnetcdn.com/ajax/jquery.ui/1.9.2/jquery-ui.min.js" type="text/javascript"></script>
+<link rel="stylesheet" href="//code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
+
+<link href="http://ajax.aspnetcdn.com/ajax/jquery.ui/1.9.2/themes/blitzer/jquery-ui.css"
+      rel="Stylesheet" type="text/css" />
+
+<link rel="stylesheet" href="//code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
+
+<script src="//code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+
+<style>
+    /*Adding some css for looks good*/
+    #label {
+        font-size: 15px;
+        color: #0077B3;
+        font-weight: 500
+    }
+
+    h4 {
+        font-size: 18px;
+        padding: 10px 0;
+        font-weight: 600;
+    }
+
+    .form-head h4 {
+        padding: 10px 10px;
+        font-size: 16px;
+        font-weight: 600;
+        background-color: #C1D5BD;
+    }
+
+
+    .body-panel {
+        border: 1px solid black;
+        /*background-color: whitesmoke;*/
+        margin-top: -10px;
+        border-radius: 5px;
+        background-color: floralwhite;
+    }
+
+    .panel .panel-body .table tr td:hover {
+        background-color: floralwhite;
+    }
+
+    .submit-btn {
+        display: inline-flex;
+        padding: 7px;
+    }
+
+
+        .submit-btn button {
+            border-radius: 30px;
+            padding: 5px 5px;
+        }
+
+
+
+    .save-btn input {
+        /*border-radius: 30px;*/
+        font-size: 14px;
+    }
+
+
+
+    fieldset {
+        border: 1px solid #ddd !important;
+        margin: 10px;
+        /*max-width:0;*/
+        padding: 5px;
+        /* position:relative;*/
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        /*background-color: whitesmoke;*/
+        /* background-color: white;*/
+        background-color: white;
+    }
+
+
+    .button {
+        display: inline-block;
+        /*padding: 5px 6px;*/
+        /*font-size: 5px;*/
+        padding: 20px;
+        font-size: 16px;
+        cursor: pointer;
+        text-align: center;
+        text-decoration: none;
+        outline: none;
+        border: none;
+        box-shadow: 0 9px #999;
+        height: 3px;
+        width: auto;
+        margin: 4px 2px;
+    }
+
+        .button:hover {
+            /*background-color: #3e8e41*/
+            background-color: cyan;
+        }
+
+        .button:active {
+            background-color: cyan;
+            box-shadow: 0 5px #666;
+            transform: translateY(4px);
+        }
+
+    .button1 {
+        border-radius: 50%;
+    }
+
+    span.error {
+        display: block;
+        visibility: hidden;
+        color: red;
+        font-size: 60px;
+    }
+
+
+    .ui-widget {
+        font-size: 12px !important;
+    }
+
+    .reqError {
+        color: #ff0000; /*Red Color*/
+        font-weight: bold;
+        font-size: 16px;
+    }
+
+    .backsubmitbtn {
+        background-image: linear-gradient(to right,#35d3e1,midnightblue);
+        padding: 5px 20px 5px 20px;
+        color: white;
+        font-family: Helvetica;
+        box-shadow: -4px -4px 8px rgba(255, 255, 255, 0.7), 4px 4px 8px rgba(128, 128, 128, 0.7);
+        outline-style: none;
+        border: none
+    }
+
+    .dshapefieldset {
+        background-color: #e5e6e7;
+        border: 2px solid #ddd;
+        border-radius: 0px 25px 25px 0px;
+        margin-bottom: 20px
+    }
+
+    .field-heading {
+        font-size: 18px;
+        color: midnightblue;
+        font-family: Helvetica;
+        font-weight: bold;
+        display: flex
+    }
+
+    .route-path1 {
+        cursor: pointer;
+        clip-path: polygon(0% 0%, 90% 0%, 100% 50%, 90% 100%, 0% 100%);
+        background-color: #003399;
+        color: white;
+        padding: 5px 15px 5px 5px
+    }
+
+    .route-path2 {
+        cursor: pointer;
+        color: white;
+        clip-path: polygon(96% 0%, 100% 50%, 96% 100%, 0% 100%, 4% 50%, 0% 0%);
+        background-color: #003399;
+        padding: 5px 15px 5px 15px;
+    }
+
+    .route-path3 {
+        cursor: pointer;
+        color: white;
+        clip-path: polygon(88% 0%, 100% 50%, 88% 100%, 0% 100%, 12% 50%, 0% 0%);
+        background-color: #003399;
+        padding: 5px 15px 5px 15px;
+    }
+
+    .cross-btn {
+        font-size: 30px;
+        cursor: pointer;
+        color: midnightblue;
+        position: absolute;
+        top: 35px;
+        right: 15px;
+    }
+
+    .material-icons {
+        cursor: pointer
+    }
+
+    span i {
+        padding: 5px
+    }
+
+    .table thead tr th {
+        background-color: lightblue;
+        font-size: small;
+        font-weight: 500;
+        text-align: center;
+        border: 2px solid #fff
+    }
+
+    .table tbody tr td {
+        background-color: #e5e6eb;
+        font-size: small;
+        border: 2px solid #fff;
+    }
+</style>
+<!-- Bootstrap JS -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="Stylesheet" type="text/css" />
+@*AP external CSS*@
+<link href="~/Content/ERPStyle.css" rel="stylesheet" type="text/css" />
+
+@using (Html.BeginForm("Edit", "MfgJournal", FormMethod.Post, new { id = "bomForm" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.HiddenFor(model => model.VoucherNo)
+    @Html.HiddenFor(model => model.ItemMovId)
+
+    <form id="TypeValidation" class="form-horizontal" action="#" method="">
+        <div class="row clearfix">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="d-flex" style="margin-top:-20px">
+                    <h4 class="route-path1">Inventory </h4>
+                    <h4 class="route-path2 " onclick="location.href='@Url.Action("Index","MfgJournal")'">Manufacturing Journal</h4>
+                    <h4 class="route-path3" onclick="location.reload()">Edit</h4>
+                </div>
+                <br />
+
+                <div class="panel panel-default outer-main-container">
+                    <div class=" main-heading">
+                        <div class=" d-flex ">
+                            <i class="material-icons" style="font-size: 32px; margin-right: 10px;">edit_note</i>
+                            Manufacturing Journal Edit
+                            <i class="material-icons cross-btn" onclick="history.back()">cancel</i>
+                        </div>
+                    </div>
+                    <div class="panel-body" style="padding-inline:20px">
+                        <div class="form-group row my-0">
+                            <div class="col-xl-3 col-sm-6 col-md-4">
+                                <label id="label">Manufacturing Journal No. :</label>
+                                @Html.EditorFor(model => model.VoucherNo, new { htmlAttributes = new { @class = "form-control bg-light fs-4 pl-3 input-text-box", style = "height:35px", @readonly = "readonly", id = "MfgJournalNo" } })
+                                @Html.ValidationMessageFor(model => model.VoucherNo, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-xl-3 col-sm-6 col-md-4 pr-0">
+                                <label id="label">Manufacturing Journal Date :</label>
+                                @Html.TextBoxFor(model => model.VoucherDate, "{0:yyyy-MM-dd}", new { @class = "form-control fs-4 pl-3 dropdown-textbox", style = "height:35px", type = "date", })
+                                @Html.ValidationMessageFor(model => model.VoucherDate, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-xl-3 col-sm-6 col-md-4">
+                                <label id="label">Sale Order No. :</label>
+                                <div class="form-group row mt-2 pb-5">
+                                    @Html.DropDownListFor(
+                                        model => model.ItemTypeNo,
+                                        (IEnumerable<SelectListItem>)ViewBag.SalesOrderNo,
+                                        new { @class = "form-control fs-4 pl-3 dropdown-textbox", style = "height:35px", @id = "SalesOrderNo" }
+                                    )
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-sm-6 col-md-4">
+                                @if (Model.AssemblyDate != null)
+                                {
+                                    <label id="label">Assembly Date :</label>
+                                    @Html.EditorFor(model => model.AssemblyDate, new { htmlAttributes = new { @class = "form-control fs-4 pl-3 input-text-box", style = "height:35px", type = "date", @Value = Model.AssemblyDate.Value.ToString("yyyy-MM-dd") } })
+                                    @Html.ValidationMessageFor(model => model.AssemblyDate, "", new { @class = "text-danger" })
+                                }
+                            </div>
+                            <div class="col-xl-3 col-sm-6 col-md-4">
+                                @if (!string.IsNullOrEmpty(Model.StartSerialNo))
+                                {
+                                    <label id="label">Start Serial No. :</label>
+                                    @Html.EditorFor(model => model.StartSerialNo, new { htmlAttributes = new { @class = "form-control fs-4 pl-3 input-text-box", style = "height:35px" } })
+                                    @Html.ValidationMessageFor(model => model.StartSerialNo, "", new { @class = "text-danger" })
+                                }
+                            </div>
+                            <div class="col-xl-3 col-sm-6 col-md-4">
+                                @if (!string.IsNullOrEmpty(Model.EndSerialNo))
+                                {
+                                    <label id="label">End Serial No. :</label>
+                                    @Html.EditorFor(model => model.EndSerialNo, new { htmlAttributes = new { @class = "form-control fs-4 pl-3 input-text-box", style = "height:35px" } })
+                                    @Html.ValidationMessageFor(model => model.EndSerialNo, "", new { @class = "text-danger" })
+                                }
+                            </div>
+                        </div>
+                        <fieldset class="dshapefieldset">
+                            <p class="field-heading pt-2 mb-0">
+                                <i class="material-icons">double_arrow</i>
+                                Manufacturing Journal Item Details
+                            </p>
+                            <div class="form-group row my-0">
+                                <div class="col-lg-6">
+                                    <label id="label">Main Item Name :</label>
+                                    <div class="form-group row mt-2 pb-5">
+                                        @Html.DropDownList("ItemId", (IEnumerable<SelectListItem>)ViewBag.MainItemId, "Please Select", new { @class = "form-control fs-4 pl-3 dropdown-textbox", style = "height:35px;", id = "MainItemId" })
+                                    </div>
+                                    <input type="hidden" id="ItemName" name="ItemName" />
+                                    @Html.ValidationMessageFor(model => model.ItemId, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-lg-1 col-sm-3 px-lg-2">
+                                    <label id="label">Qty. :</label>
+                                    @Html.EditorFor(model => model.InQty, new { htmlAttributes = new { @class = "form-control fs-4 pl-3 input-text-box", style = "height:35px", @id = "QuantityField" } })
+                                    @Html.ValidationMessageFor(model => model.InQty, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-lg-2 col-sm-4 col-xxl-2">
+                                    <label id="label">Itemcode :</label>
+                                    @Html.Editor("ItemCode", new { htmlAttributes = new { @readonly = "readonly", @class = "form-control bg-light fs-4 pl-3 input-text-box", style = "height:35px", id = "ItemCode" } })
+                                    @Html.ValidationMessage("ItemCode", "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-lg-3 col-sm-5 col-xxl-2">
+                                    <label id="label">Godown :</label>
+                                    @Html.Editor("Godown", new { htmlAttributes = new { @readonly = "readonly", @class = "form-control bg-light fs-4 pl-3 input-text-box", style = "height:35px", id = "Godown" } })
+                                    @Html.ValidationMessage("Godown", "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset class="dshapefieldset">
+                            <p class="field-heading pt-2 mb-0">
+                                <i class="material-icons">double_arrow</i>
+                                Bill Of Material Item Details
+                            </p>
+                            <div class="form-group row">
+                                <div class="col-lg-4">
+                                    <label id="label">Item Name :</label>
+                                    <div class="form-group row mt-2 pb-5">
+                                        @Html.DropDownList("ItemId", (IEnumerable<SelectListItem>)ViewBag.ItemId, "Please Select", new { @class = "form-control fs-4 pl-3 dropdown-textbox ", style = "height:35px;", id = "ItemId" })
+                                    </div>
+                                    @Html.ValidationMessage("ItemId", "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-lg-2 col-sm-3">
+                                    <label id="label">Itemcode :</label>
+                                    @Html.Editor("ItemCodes", new { htmlAttributes = new { @readonly = "readonly", @class = "form-control fs-4 pl-3 input-text-box", style = "height:35px;", id = "ItemCodes" } })
+                                    @Html.ValidationMessage("ItemCode", "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-lg-1 col-sm-2">
+                                    <label id="label">Qty. :</label>
+                                    @Html.Editor("SubQuantity", new { htmlAttributes = new { @class = "form-control fs-4 pl-3 input-text-box", style = "height:35px;", @id = "SubQuantity" } })
+                                    <div id="errorMessage" class="text-danger"></div> <!-- Placeholder for the error message -->
+                                </div>
+                                <div class="col-lg-1 col-sm-2 pr-lg-0">
+                                    <label id="label">Unit :</label>
+                                    <div class="form-group row mt-2 pb-5">
+                                        @Html.DropDownList("UnitSUB", (IEnumerable<SelectListItem>)ViewBag.Unit, new { @class = "form-control fs-4 pl-3 dropdown-textbox ", style = "height:35px;", id = "UnitSUB" })
+                                    </div>
+                                    @Html.ValidationMessage("UnitSUB", "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-lg-2 col-sm-5">
+                                    <label id="label">Godown :</label>
+                                    @Html.Editor("Godowns", new { htmlAttributes = new { @readonly = "readonly", @class = "form-control bg-light fs-4 pl-3 input-text-box ", style = "height:35px;", id = "Godowns" } })
+                                    @Html.ValidationMessage("Godown", "", new { @class = "text-danger" })
+
+                                    @*@Html.Editor("GodownSUB", new { htmlAttributes = new { @disabled = "disabled", @class = "form-control bg-light fs-4 pl-3 input-text-box ", style = "height:35px;", id = "GodownSUB" } })
+                                        @Html.ValidationMessage("GodownSUB", "", new { @class = "text-danger" })*@
+                                </div>
+                                <div class="col-lg-2 col-sm-4 col-md-4 align-items-end d-flex pt-2">
+                                    <input type="button" id="addItemButton" value="ADD" class="mb-2 btn btn-success btn-round create-bttn custo-inner" style="outline-style:none;border:none;" />
+                                </div>
+                                <div class="col-12">
+                                    @Html.Editor("Amounts", new { htmlAttributes = new { @class = "form-control", @id = "Amount", @style = "display:none;" } })
+                                    @Html.ValidationMessage("Amounts", "", new { @class = "text-danger" })
+
+                                    @Html.Editor("RatePerUnit", new { htmlAttributes = new { @class = "form-control", @id = "Rate", @style = "display:none;" } })
+                                    @Html.ValidationMessage("RatePerUnit", "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="panel panel-success" style="box-shadow:inset 4px 4px 4px gray;border-radius:10px">
+                                <div class="panel-body">
+                                    <div class="table-responsive">
+                                        <input type="hidden" id="tableData" name="tableData" />
+                                        <table id="itemTable" class="table mb-2 ">
+                                            <thead>
+                                                <tr>
+                                                    <th width="5%">Sr. No.</th>
+                                                    <th width="45%">Item Name</th>
+
+                                                    <th width="6%">Itemcode</th>
+                                                    <th width="9%">Godown</th>
+                                                    <th width="5%">Quantity</th>
+                                                    <th width="6%" id="UnitType">Unit</th>
+                                                    <th width="6%">Rate</th>
+                                                    <th width="8%">Amount</th>
+
+                                                    <th width="10%">Actions</th>
+
+                                                </tr>
+                                            </thead>
+
+                                            <tbody>
+                                                <!-- Table rows will be added dynamically here -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row my-0">
+                                <div class="col-lg-9">
+                                    <label id="label">Remark :</label>
+                                    @Html.EditorFor(model => model.Remark, new { htmlAttributes = new { @class = "form-control fs-4 pl-3 input-text-box", style = "height:35px" } })
+                                    @Html.ValidationMessageFor(model => model.Remark, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-lg-3 col-xxl-2 col-sm-6 col-md-4">
+                                    <label id="label">Total Amount :</label>
+                                    @Html.EditorFor(model => model.Amount, new { htmlAttributes = new { @readonly = "true", @class = "form-control text-end bg-light fs-4 pl-3 input-text-box", style = "height:35px", @id = "TotalAmount" } })
+                                    @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-md-12" style="display:none">
+                                    <label id="label">SalesOrderNo</label>
+                                    @Html.EditorFor(model => model.ItemTypeNo, new { htmlAttributes = new { @class = "form-control fs-4 pl-3 input-text-box", style = "height:35px" } })
+                                    @Html.ValidationMessageFor(model => model.ItemTypeNo, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </fieldset>
+                        <div class="form-group row ">
+                            <div class="col-md-2 col-lg-2 col-sm-4 px-2">
+                                <input type="submit" value="Update" class=" btn btn-success btn-round create-bttn custo-inner" style="outline:none" />
+                            </div>
+                            <div class="col-md-2 col-lg-2 col-sm-4 px-2">
+                                <input type="button" value="Close" class=" btn btn-success btn-round create-bttn custo-inner" style="outline:none" onclick="window.close()" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <script>
+        $(document).ready(function () {
+            $("#MainItemId").change(function () {
+                // Get the selected value from the MainItemId dropdown
+                var selectedMainItem = $("#MainItemId option:selected").text();
+
+                // Set the selected value as the value of the hidden ItemName field
+                $("#ItemName").val(selectedMainItem);
+            });
+        });
+    </script>
+}
+<script>
+    $(document).ready(function () {
+        $("#MainItemId, #ItemId").on("change", function () {
+            var mainItemValue = $("#MainItemId").val();
+            var itemIdValue = $("#ItemId").val();
+
+            if (mainItemValue === itemIdValue) {
+                alert("The MainItem and SubItem cannot be the same. Please select different values.");
+                // Reset the selection to "Please Select" or some other default value.
+                $("#MainItemId").val("Please Select");
+                $("#ItemId").val("Please Select");
+            }
+        });
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+        var mainItemIdValue = '@Model.ItemId';
+
+    // Log the value to the console to check if it's correct
+    console.log('Main Item ID Value:', mainItemIdValue);
+
+    // Set the selected option for the MainItemId dropdown
+    $("#MainItemId").val(mainItemIdValue);
+});
+</script>
+
+<script>
+    $(document).ready(function () {
+        $("#ItemId").change(function () {
+            var selectedItemId = $(this).val();
+            $.ajax({
+                url: '@Url.Action("GetRateAmount", "MfgJournal")',
+                type: 'POST',
+                data: { itemId: selectedItemId },
+                success: function (data) {
+                    if (data.success) {
+                        $("#Rate").val(data.rate || "");
+                        //$("#Amount").val(data.itemcode || "");
+                        console.log("item rate is " + data.rate);
+
+                    } else {
+                        $("#Rate").val("");
+                       /* $("#Amount").val("");*/
+                    }
+                },
+                error: function () {
+                    $("#Rate").val("");
+                    /*$("#Amount").val("");*/
+                }
+            });
+        });
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $("#ItemId").change(function () {
+            var selectedItemId = $(this).val();
+            $.ajax({
+                url: '@Url.Action("GetBOMValues", "MfgJournal")',
+                type: 'POST',
+                data: { itemId: selectedItemId },
+                success: function (data) {
+                    if (data.success) {
+                        $("#ItemCodes").val(data.itemcode || "");
+
+                    } else {
+                        $("#ItemCodes").val("");
+                    }
+                },
+                error: function () {
+                    $("#ItemCodes").val("");
+                }
+            });
+        });
+
+    });
+</script>
+<script>
+    $(document).ready(function () {
+    $("#ItemId").change(function () {
+        var selectedItemId = $(this).val();
+        $.ajax({
+            url: '@Url.Action("GetMJValue", "MfgJournal")',
+            type: 'POST',
+            data: { itemId: selectedItemId },
+            success: function (data) {
+                if (data.success) {
+                    // Set Godown value
+                    $("#Godowns").val(data.godown || "");
+
+                    // Populate unit dropdown with the list of units
+                    populateUnitDropdown(data.units);
+
+                    // Set default unit in the dropdown based on unitname
+                    setDefaultUnit(data.unitname);
+
+                    console.log("unit name is " + data.unitname);
+                } else {
+                    $("#Godowns").val("");
+                    $("#UnitSUB").val("");
+                }
+            },
+            error: function () {
+                $("#Godowns").val("");
+            }
+        });
+    });
+});
+
+// Function to populate the unit dropdown with the available units
+function populateUnitDropdown(units) {
+    var unitDropdown = $("#UnitSUB");
+    unitDropdown.empty(); // Clear existing options
+
+    units.forEach(function (unit) {
+        unitDropdown.append($('<option>', {
+            value: unit.UnitId,  // The value should be the UnitId
+            text: unit.UnitType  // The text should be the UnitType (Unit Name)
+        }));
+    });
+}
+
+// Function to set the default unit selection based on the unitname
+function setDefaultUnit(unitname) {
+    var unitDropdown = $("#UnitSUB");
+    var unitFound = false;
+
+    // Iterate through the dropdown options to find the matching unit name
+    unitDropdown.find('option').each(function () {
+        if ($(this).text() === unitname) {  // Check if the option text matches the unitname
+            unitDropdown.val($(this).val()); // Set the value to the corresponding UnitId
+            unitFound = true;
+        }
+    });
+
+    // If no match found by name, you can optionally set a fallback (e.g., default to the first option)
+    if (!unitFound) {
+        unitDropdown.val("");  // Clear the selection if no match is found
+    }
+}
+</script>
+<script>
+    $(document).ready(function () {
+        $("#MainItemId").change(function () {
+            var selectedItemId = $(this).val();
+            $.ajax({
+                url: '@Url.Action("GetBOMValues", "MfgJournal")',
+                type: 'POST',
+                data: { itemId: selectedItemId },
+                success: function (data) {
+                    if (data.success) {
+                        $("#ItemCode").val(data.itemcode || "");
+
+                    } else {
+                        $("#ItemCode").val("");
+                    }
+                },
+                error: function () {
+                    $("#ItemCode").val("");
+                }
+            });
+        });
+
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $("#MainItemId").change(function () {
+            var selectedItemId = $(this).val();
+            $.ajax({
+                url: '@Url.Action("GetMJValue", "MfgJournal")',
+                type: 'POST',
+                data: { itemId: selectedItemId },
+                success: function (data) {
+                    if (data.success) {
+                        $("#Godown").val(data.godown || "");
+                    } else {
+                        $("#Godown").val("");
+                    }
+                },
+                error: function () {
+                    $("#Godown").val("");
+                }
+            });
+        });
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        // Trigger the change event on page load to fetch values for the initially selected item
+        //$("#MainItemId").trigger('change');
+
+        $("#MainItemId").change(function () {
+            var selectedItemId = $(this).val();
+            $.ajax({
+                url: '@Url.Action("GetBOMValues", "MfgJournal")',
+                type: 'POST',
+                data: { itemId: selectedItemId },
+                success: function (data) {
+                    if (data.success) {
+                        $("#ItemCode").val(data.itemcode || "");
+                    } else {
+                        $("#ItemCode").val("");
+                    }
+                },
+                error: function () {
+                    $("#ItemCode").val("");
+                }
+            });
+
+            // AJAX request to get the Godown value
+            $.ajax({
+                url: '@Url.Action("GetMJValue", "MfgJournal")',
+                type: 'POST',
+                data: { itemId: selectedItemId },
+                success: function (data) {
+                    if (data.success) {
+                        $("#Godown").val(data.godown || "");
+                    } else {
+                        $("#Godown").val("");
+                    }
+                },
+                error: function () {
+                    $("#Godown").val("");
+                }
+            });
+        });
+    });
+</script>
+
+<script>
+    // JavaScript to set the default value of the Quantity field to 1 only when it's null or empty
+    document.addEventListener('DOMContentLoaded', function () {
+        var quantityField = document.getElementById('QuantityField');
+        if (quantityField && !quantityField.value.trim()) {
+            quantityField.value = '1';
+        }
+    });
+</script>
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var editedRow = null;
+        var itemIdToNameMapping = {};
+
+        // Add an event listener to QuantityField
+  $("#QuantityField").on("input", function () {
+    // Call the updateTableRows function to update all rows
+    updateTableRows();
+});
+
+
+        //function populateTable(items) {
+        //    var table = $("#itemTable tbody");
+        //    table.empty();
+
+        //    var multiplier = parseFloat($("#QuantityField").val()) || 1;
+
+        //    $.each(items, function (index, item) {
+        //        var newRow = $("<tr>");
+
+        //        newRow.append("<td class='text-center'>" + (index + 1) + "</td>");
+        //        newRow.append("<td>" + item.ItemName + "</td>");
+        //        newRow.append("<td>" + (item.ItemCode || '') + "</td>");
+        //        newRow.append("<td>" + item.GodownName + "</td>");
+
+        //        var originalQuantity = item.Quantity;
+        //        //var originalQuantity = parseFloat(item.Quantity) || 0;
+        //        var newQuantity = originalQuantity * multiplier;
+
+        //        var amount = (item.UnitType === "Gm")
+        //            ? parseFloat((newQuantity * item.RatePerUnit / 1000).toFixed(2))
+        //            : parseFloat((newQuantity * item.RatePerUnit).toFixed(2));
+
+        //        newRow.append("<td data-original-quantity='" + originalQuantity + "'>" + newQuantity.toFixed(2) + "</td>");
+        //        //newRow.append("<td>" + originalQuantity + "</td>");
+        //        newRow.append("<td>" + item.UnitType + "</td>");
+        //        newRow.append("<td>" + item.RatePerUnit + "</td>");
+        //        newRow.append("<td>" + amount + "</td>");
+
+        //        newRow.append(
+        //            "<td><button class='btn btn-primary btn-sm editItem' style='font-size: 10px;'>Edit</button> " +
+        //            "<button class='btn btn-danger btn-sm removeItem' style='font-size: 10px;'>Remove</button></td>"
+        //        );
+
+        //        // Add hidden fields for UnitId and ItemId
+        //        newRow.append("<input type='hidden' name='UnitId' value='" + item.UnitId + "' />");
+        //        newRow.append("<input type='hidden' name='ItemId' value='" + item.ItemId + "' />");
+        //        newRow.append("<input type='hidden' name='MainItemId' value='" + $("#MainItemId").val() + "' />");
+
+        //        table.append(newRow);
+        //    });
+        //    updateTotalAmount();
+        //}
+
+
+//function populateTable(data) {
+//    var table = $("#itemTable tbody");
+//    table.empty();
+//    updateTotalAmount();
+
+//    $.each(data, function (index, item) {
+//        var newRow = $("<tr>");
+
+//        newRow.append("<td class='text-center'>" + (index + 1) + "</td>");
+//        newRow.append("<td>" + item.ItemName + "</td>");
+//        newRow.append("<td>" + (item.ItemCode || '') + "</td>");
+//        //newRow.append("<td>" + item.ItemCode + "</td>");
+//        newRow.append("<td>" + item.GodownName + "</td>");
+
+//        var originalQuantity = item.Quantity;
+//        var amount = (item.UnitType === "Gm")
+//            ? parseFloat((originalQuantity * item.RatePerUnit / 1000).toFixed(2))
+//            : parseFloat((originalQuantity * item.RatePerUnit).toFixed(2));
+
+//        newRow.append("<td data-original-quantity='" + originalQuantity + "'>" + originalQuantity + "</td>");
+//        newRow.append("<td>" + item.UnitType + "</td>");
+//        newRow.append("<td>" + item.RatePerUnit + "</td>");
+//        //newRow.append("<td>" + (originalQuantity * item.RatePerUnit).toFixed(2) + "</td>");
+//        newRow.append("<td>" + amount + "</td>");
+
+//        newRow.append("<td><button class='btn btn-primary btn-sm editItem' style='font-size: 10px;'>Edit</button> <button class='btn btn-danger btn-sm removeItem' style='font-size: 10px;'>Remove</button></td>");
+
+//        newRow.append("<input type='hidden' name='ItemId' value='" + item.ItemId + "' />");
+//        newRow.append("<input type='hidden' name='MainItemId' value='" + $("#MainItemId").val() + "' />");
+
+//        table.append(newRow);
+//    });
+//    updateTotalAmount();
+//    // Do not call updateTableRows here, as it will be called when QuantityField changes
+//}
+
+
+var initialQuantity = parseFloat($("#QuantityField").val()) ;
+
+function updateTableRows() {
+    $("#itemTable tbody tr").each(function () {
+        var row = $(this);
+        var cells = row.find("td");
+
+        //var myno = $("#QuantityField").val();
+        var originalQuantity = parseFloat(cells.eq(4).data("original-quantity")) || 0;
+        var newQuantity = originalQuantity * $("#QuantityField").val();
+        cells.eq(4).text(newQuantity);
+
+        var amount = parseFloat((newQuantity * cells.eq(6).text()).toFixed(2));
+        cells.eq(7).text(amount);
+    });
+
+    updateTotalAmount();
+}
+
+    function loadData() {
+    var MfgJournalNo = $("#MfgJournalNo").val();
+    $.ajax({
+        url: '@Url.Action("GetMfgItemDetails", "MfgJournal")',
+        type: 'GET',
+        data: { MfgJournalNo: MfgJournalNo },
+        success: function (data) {
+            if (data && data.items && data.units) {
+                //populateTable(data.items); // Populate the table with item data
+                populateUnitDropdown(data.units); // Populate the dropdown with units
+                // Set the default unitname (unitname can be UnitType or UnitId)
+                setDefaultUnit(data.unitname); // Assuming unitname is either UnitType or UnitId
+                //updateItemNames();
+                updateTableRows();
+                updateTotalAmount();
+            } else {
+                alert("No data found for the provided journal number.");
+            }
+        },
+        error: function () {
+            alert("An error occurred while fetching data.");
+        }
+    });
+    }
+
+        function populateUnitDropdown(units) {
+            var unitDropdown = $("#UnitSUB");
+            unitDropdown.empty();
+
+            units.forEach(function (unit) {
+                unitDropdown.append($('<option>', { value: unit.UnitId, text: unit.UnitType }));
+            });
+        }
+        // Function to set the default unit selection
+        function setDefaultUnit(unitname) {
+            var unitDropdown = $("#UnitSUB");
+            var unitFound = false;
+
+            // Iterate through the dropdown options to find the matching unit name
+            unitDropdown.find('option').each(function () {
+                if ($(this).text() === unitname) { // Check if the option text matches the unitname
+                    unitDropdown.val($(this).val()); // Set the value to the corresponding UnitId
+                    unitFound = true;
+                }
+            });
+
+            // If no match found by name, you can optionally set a fallback (e.g., default to the first option)
+            if (!unitFound) {
+                unitDropdown.val(""); // Optional: Clear the selection if no match found
+            }
+        }
+
+
+@*function loadData() {
+    var MfgJournalNo = $("#MfgJournalNo").val();
+    $.ajax({
+        url: '@Url.Action("GetMfgItemDetails", "MfgJournal")',
+        type: 'GET',
+        data: { MfgJournalNo: MfgJournalNo },
+        success: function (data) {
+            populateTable(data);
+            updateItemNames();
+            // Call updateTableRows once after populating the table
+            updateTableRows();
+            updateTotalAmount();
+        },
+        error: function () {
+            alert("An error occurred while fetching data.");
+        }
+    });
+}*@
+
+loadData();
+updateTotalAmount();
+        // Function to update serial numbers in the table
+        function updateSerialNumbers() {
+            $("#itemTable tbody tr").each(function (index) {
+                $(this).find(".serial-number").text(index + 1);
+            });
+        }
+
+
+        $("#addItemButton").click(function () {
+            var itemId = $("#ItemId").val();
+            var itemName = $("#ItemId option:selected").text();
+            var unitName = $("#UnitSUB option:selected").text();
+            if (itemId === "") {
+                alert("Please select an item first.");
+                return;
+            }
+
+            var quantity = $("#SubQuantity").val().trim();
+
+            if (quantity === "") {
+                alert("Quantity is required. Please fill it.");
+                return;
+            }
+            var UnitType = $("#UnitType").val().trim();
+            console.log("unit is" + UnitType);
+            var itemCode = $("#ItemCodes").val();
+            var quantity = $("#SubQuantity").val();
+            var rate = $("#Rate").val();
+            //if (rate === "") {
+            //    alert("Rate is required.");
+            //    return;
+            //}
+            console.log("rate is =" + rate);
+            //var amount = parseFloat((rate * quantity * $("#QuantityField").val()).toFixed(2));
+            //var amount = parseFloat((rate * quantity).toFixed(2));
+            var godownSub = $("#Godowns").val();
+            // Apply logic for amount calculation based on UnitType
+            var amount = (UnitType === "Gm")
+                ? parseFloat((quantity * rate / 1000).toFixed(2)) // Convert rate for grams to kilograms
+                : parseFloat((quantity * rate).toFixed(2));
+            var newRow = $("<tr>");
+            // Calculate serial number based on current number of rows
+            newRow.append("<td class='serial-number text-center'></td>");
+
+            newRow.append("<td>" + itemName + "</td>");
+            newRow.append("<td class='text-center'>" + itemCode + "</td>");
+            newRow.append("<td class='text-center'>" + godownSub + "</td>");
+            //var quantity1 = quantity * $("#QuantityField").val();
+            var quantity1 = quantity;
+            newRow.append("<td class='text-center'>" + quantity1 + "</td>");
+            //newRow.append("<td>" + UnitType + "</td>");
+            newRow.append("<td class='text-center'>" + unitName + "</td>");
+            newRow.append("<td class='text-end'>" + rate + "</td>");
+            newRow.append("<td class='text-end'>" + amount + "</td>");
+
+            newRow.append("<td class='text-center'><span title='Edit'><i class='material-icons fs-1 editItem text-success'>edit_square</i></span><span title='Remove'><i class='material-icons text-danger fs-1 removeItem'>close</i></span></td>");
+
+            newRow.append("<input type='hidden' name='MfgJournalNo' value='" + $("#MfgJournalNo").val() + "' />");
+
+            if (editedRow !== null) {
+                editedRow.replaceWith(newRow);
+                editedRow = null;
+            } else {
+                $("#itemTable tbody").append(newRow);
+            }
+
+            updateSerialNumbers();
+            itemIdToNameMapping[itemId] = itemName;
+            updateTotalAmount();
+
+            $("#ItemId").val('');
+            $("#SubQuantity").val('1');
+            $("#UnitSUB").val('');
+            $("#ItemCodes").val('');
+            $("#Godowns").val('');
+            $("#Rate").val('');
+            $("#Amount").val('');
+            updateTableCalculation();
+
+        });
+//$("#addItemButton").click(function () {
+//    var itemId = $("#ItemId").val();
+//    var itemName = $("#ItemId option:selected").text();
+
+//    if (itemId === "") {
+//        alert("Please select an item first.");
+//        return;
+//    }
+//    var UnitType = $("#UnitType").val().trim();
+//    //console.log(UnitType);
+//    var quantity = $("#SubQuantity").val().trim();
+
+//    if (quantity === "") {
+//        alert("Quantity is required. Please fill it.");
+//        return;
+//    }
+
+//    var itemCode = $("#ItemCodes").val();
+//    var quantity = $("#SubQuantity").val();
+//    var rate = $("#Rate").val();
+//    //var amount = parseFloat((rate * quantity * $("#QuantityField").val()).toFixed(2));
+//    //var amount = parseFloat((rate * quantity).toFixed(2));
+//    var godownSub = $("#Godowns").val();
+
+//    // Apply logic for amount calculation based on UnitType
+//    var amount = (UnitType === "Gm")
+//        ? parseFloat((quantity * rate / 1000).toFixed(2)) // Convert rate for grams to kilograms
+//        : parseFloat((quantity * rate).toFixed(2));
+
+//    var newRow = $("<tr>");
+//    // Calculate serial number based on current number of rows
+//    newRow.append("<td class='serial-number'></td>");
+
+//    newRow.append("<td>" + itemName + "</td>");
+//    newRow.append("<td>" + itemCode + "</td>");
+//    newRow.append("<td>" + godownSub + "</td>");
+//    //var quantity1 = quantity * $("#QuantityField").val();
+//    var quantity1 = quantity ;
+//    newRow.append("<td>" + quantity1 + "</td>");
+//    newRow.append("<td>" + UnitType + "</td>");
+//    newRow.append("<td>" + rate + "</td>");
+//    newRow.append("<td>" + amount + "</td>");
+
+//    newRow.append("<td><button class='btn btn-primary btn-sm editItem' style='font-size: 10px;'>Edit</button> <button class='btn btn-danger btn-sm removeItem' style='font-size: 10px;'>Remove</button></td>");
+
+//    newRow.append("<input type='hidden' name='MfgJournalNo' value='" + $("#MfgJournalNo").val() + "' />");
+
+//    if (editedRow !== null) {
+//        editedRow.replaceWith(newRow);
+//        editedRow = null;
+//    } else {
+//        $("#itemTable tbody").append(newRow);
+//    }
+
+//    updateSerialNumbers();
+//    itemIdToNameMapping[itemId] = itemName;
+//    updateTotalAmount();
+
+//    $("#ItemId").val('');
+//    $("#SubQuantity").val('');
+//    $("#ItemCodes").val('');
+//    $("#Godowns").val('');
+//    $("#Rate").val('');
+//    $("#Amount").val('');
+//    updateTableCalculation();
+
+//});
+
+        $("#itemTable").on("click", ".editItem", function (event) {
+            event.preventDefault();
+
+            var row = $(this).closest("tr");
+            var cells = row.find("td");
+
+            var itemName = cells.eq(1).text();
+            var itemId = getSelectedItemId(itemName);
+            var unitId = row.find("input[name='UnitId']").val();
+            $("#ItemId option").filter(function () {
+                return $(this).text() === itemName;
+            }).prop("selected", true);
+            $("#UnitSUB").val(unitId).change();
+            //$("#UnitSUB").val(row.find("input[name='UnitId']").val());
+            $("#ItemCodes").val(cells.eq(2).text());
+            $("#Godowns").val(cells.eq(3).text());
+            $("#SubQuantity").val(cells.eq(4).text());
+            //$("#UnitSUB").val(cells.eq(5).text());
+            $("#Rate").val(cells.eq(6).text());
+            $("#Amount").val(cells.eq(7).text());
+
+            editedRow = row;
+            isEditing = true;
+            updateTotalAmount();
+            updateTableCalculation();
+            return false;
+        });
+
+        //$("#itemTable").on("click", ".editItem", function () {
+        //    var row = $(this).closest("tr");
+        //    editedRow = row; // Store the reference to the row being edited
+
+        //    // Populate the form fields with row data
+        //    $("#ItemId").val(row.find("input[name='ItemId']").val());
+        //    $("#UnitSUB").val(row.find("input[name='UnitId']").val());
+        //    $("#ItemCodes").val(row.find("td").eq(2).text());
+        //    $("#Godowns").val(row.find("td").eq(3).text());
+        //    $("#SubQuantity").val(row.find("td").eq(4).text());
+        //    $("#Rate").val(row.find("td").eq(6).text());
+        //    $("#Amount").val(row.find("td").eq(7).text());
+
+        //    // Change the "Add" button text to "Update"
+        //    //$("#addButton").text("Update");
+        //    editedRow = row;
+        //    isEditing = true;
+        //    updateTotalAmount();
+        //    updateTableCalculation();
+        //    return false;
+        //});
+
+
+        $("#itemTable").on("click", ".removeItem", function (e) {
+            e.preventDefault();
+
+            var row = $(this).closest("tr");
+            row.remove();
+            updateTotalAmount();
+        });
+
+        function getSelectedItemId(itemName) {
+            var cleanName = itemName.trim().toLowerCase();
+
+            // Check mapping first
+            for (var itemId in itemIdToNameMapping) {
+                if (itemIdToNameMapping[itemId].trim().toLowerCase() === cleanName) {
+                    return itemId;
+                }
+            }
+
+            // Check dropdown options
+            var foundInDropdown = null;
+            $("#ItemId option").each(function () {
+                if ($(this).text().trim().toLowerCase() === cleanName) {
+                    foundInDropdown = $(this).val();
+                    return false; // break loop
+                }
+            });
+
+            if (!foundInDropdown) console.warn("Item not found:", itemName);
+            return foundInDropdown;
+        }
+
+
+        function updateItemIdsInTable() {
+            $("#itemTable tbody tr").each(function () {
+                var row = $(this);
+                var itemName = row.find("td:eq(1)").text();
+                var itemId = getSelectedItemId(itemName);
+
+                if (!itemId) {
+                    console.error("Cannot find ItemId for:", itemName);
+                    return; // Skip this row or handle error
+                }
+
+                row.find("input[name='ItemId']").val(itemId);
+                row.find("input[name='ItemName']").val(itemName);
+
+                itemIdToNameMapping[itemId] = itemName; // safely update mapping
+            });
+        }
+
+        function collectBOMSubItems() {
+            var MfgJournalNo = $("#MfgJournalNo").val();
+            var newBOMSubItems = [];
+
+            $("#itemTable tbody tr").each(function () {
+                var row = $(this);
+                var itemName = row.find("td:eq(1)").text();
+                var itemId = getSelectedItemId(itemName);
+
+                if (!itemId) return; // skip rows with invalid IDs
+
+                newBOMSubItems.push({
+                    MfgJournalNo: MfgJournalNo,
+                    ItemId: itemId,
+                    ItemCode: row.find("td:eq(2)").text(),
+                    GodownName: row.find("td:eq(3)").text(),
+                    Quantity: row.find("td:eq(4)").text(),
+                    UnitType: row.find("td:eq(5)").text(),
+                    RatePerUnit: row.find("td:eq(6)").text(),
+                    Amount: row.find("td:eq(7)").text()
+                });
+            });
+
+            return newBOMSubItems;
+        }
+
+
+        $('#bomForm').submit(function (e) {
+            e.preventDefault();
+
+            updateItemIdsInTable();
+            var newBOMSubItems = collectBOMSubItems();
+
+            if (newBOMSubItems.length === 0) {
+                alert("No valid items found to submit!");
+                return;
+            }
+
+            var MfgJournalNo = $("#MfgJournalNo").val();
+            var formData = $('#bomForm').serialize();
+
+            // Submit the form
+            $.ajax({
+                type: 'POST',
+                url: '/MfgJournal/Edit',
+                data: formData,
+                success: function () {
+                    // Delete existing items
+                    $.ajax({
+                        url: '@Url.Action("DeleteMFJItems", "MfgJournal")',
+                        type: 'POST',
+                        data: { MfgJournalNo: MfgJournalNo },
+                        success: function () {
+                            // Add new items
+                            $.ajax({
+                                url: '@Url.Action("AddMFJSubItems", "MfgJournal")',
+                                type: 'POST',
+                                data: JSON.stringify(newBOMSubItems),
+                                contentType: 'application/json; charset=utf-8',
+                                success: function () {
+                                    alert("Manufacturing Detail Items updated successfully");
+                                    window.location.href = '@Url.Action("Index")';
+                                },
+                                error: function () {
+                                    alert("An error occurred while adding new BOMSubItems.");
+                                }
+                            });
+                        },
+                        error: function () {
+                            alert("An error occurred while deleting existing BOMSubItems.");
+                        }
+                    });
+                },
+                error: function () {
+                    alert("An error occurred while updating the main form.");
+                }
+            });
+        });
+
+        //function updateTotalAmount() {
+        //    var totalAmount = 0;
+
+        //    $("#itemTable tbody tr").each(function () {
+        //        var row = $(this);
+        //        var amount = parseFloat(row.find("td:eq(8)").text()); // Assuming the amount is in the 6th column
+        //        console.log("the amount is"+ amount);
+        //        if (!isNaN(amount)) {
+        //            totalAmount += amount;
+        //            console.log("total amount is" + totalAmount);
+        //            $("#TotalAmount").val(totalAmount.toFixed(2));
+        //        }
+        //    });
+
+        //}
+
+
+
+        $(document).ready(function () {
+            var rateInput = $("#Rate");
+            var subQuantityInput = $("#SubQuantity");
+            var amountInput = $("#Amount");
+
+            function updateAmount() {
+                var rate = parseFloat(rateInput.val()) || 0;
+                var subQuantity = parseFloat(subQuantityInput.val()) || 0;
+                var amount = rate * subQuantity;
+                amountInput.val(amount);
+            }
+
+            updateAmount();
+
+            rateInput.on("input", updateAmount);
+            subQuantityInput.on("input", updateAmount);
+        });
+
+    });
+
+
+
+
+    // Define populateTable function before calling it
+    function populateTables(items) {
+        var table = $("#itemTable tbody");
+        table.empty();
+
+        $.each(items, function (index, item) {
+            var newRow = $("<tr>");
+
+            newRow.append("<td class='text-center'>" + (index + 1) + "</td>");
+            newRow.append("<td>" + item.ItemName + "</td>");
+            newRow.append("<td align='center'>" + (item.ItemCode || '') + "</td>");
+            newRow.append("<td align='center'>" + item.GodownName + "</td>");
+
+            var multiplier = parseFloat($("#QuantityField").val()) || 1;
+
+            var originalQuantity = item.Quantity;
+            ////var originalQuantity = parseFloat(item.Quantity) || 0;
+            var newQuantity = originalQuantity * multiplier;
+            var rate = parseFloat(item.RatePerUnit) || 0; // fallback if null/NaN/empty
+            var amount = (item.UnitType === "Gm")
+                ? parseFloat((newQuantity * item.RatePerUnit / 1000).toFixed(2))
+                : parseFloat((newQuantity * item.RatePerUnit).toFixed(2));
+
+            newRow.append("<td align='center' data-original-quantity='" + originalQuantity + "'>" + newQuantity.toFixed(2) + "</td>");
+
+            //newRow.append("<td>" + item.Quantity + "</td>");
+            newRow.append("<td align='center'>" + item.UnitType + "</td>");
+            newRow.append("<td align='end'>" + rate + "</td>");
+            //newRow.append("<td align='end'>" + item.Amount + "</td>");
+            newRow.append("<td align='end'>" + amount + "</td>");
+
+            newRow.append("<td class='text-center'><span title='Edit'><i class='material-icons fs-1 editItem text-success'>edit_square</i></span><span title='Remove'><i class='material-icons text-danger fs-1 removeItem'>close</i></span></td>");
+            // Add hidden fields for UnitId and ItemId
+            newRow.append("<input type='hidden' name='UnitId' value='" + item.UnitId + "' />");
+            newRow.append("<input type='hidden' name='ItemId' value='" + item.ItemId + "' />");
+            newRow.append("<input type='hidden' name='MainItemId' value='" + $("#MainItemId").val() + "' />");
+
+            table.append(newRow);
+        });
+        updateTotalAmount();
+    }
+
+
+
+  $(document).ready(function () {
+        loadData();
+
+        $("#MainItemId").change(function () {
+            loadData();
+        });
+
+        function loadData() {
+            var MainItemId = $("#MainItemId").val();
+
+            $.ajax({
+                url: '@Url.Action("GetBOMSubItemss", "MfgJournal")',
+                type: 'GET',
+                data: { MainItemId: MainItemId },
+                success: function (data) {
+                    console.log("Received Data:", data);  // For debugging
+                    if (data && data.items) {
+                        populateTables(data.items);  // Ensure this function is defined above
+                    } else {
+                        alert("No data found for the selected item.");
+                    }
+                },
+                error: function () {
+                    alert("An error occurred while fetching data.");
+                }
+            });
+        }
+    });
+
+
+
+    function updateTotalAmount() {
+        var totalAmount = 0;
+
+        $("#itemTable tbody tr").each(function () {
+            var row = $(this);
+            var rate = parseFloat(row.find("td:eq(7)").text()); // Assuming the rate is numeric
+
+            if (!isNaN(rate)) {
+                totalAmount += rate;
+            }
+        });
+        TotalAmount = totalAmount.toFixed(2);
+        $("#TotalAmount").val(TotalAmount);
+    }
+
+
+</script>
+
+
+@*For serial no. genearation update.*@
+@*<script>
+    $(document).ready(function () {
+        // Function to perform the AJAX call
+        function performAjaxCall() {
+            var selectedMainItem = $("#MainItemId option:selected").text();
+            var quantity = parseInt($("#QuantityField").val()); // Parse quantity as integer
+
+            $.ajax({
+                url: '@Url.Action("GenerateSerialNumbers")',
+                type: 'POST',
+                data: { mainItem: selectedMainItem, quantity: quantity },
+                success: function (result) {
+                    $("#StartSerailNo").val(result.startSerialNo);
+                    // Calculate end serial number based on start serial number and quantity
+                    var endSerialNo = calculateEndSerialNo(result.startSerialNo, quantity);
+                    $("#EndSerailNo").val(endSerialNo);
+                }
+            });
+        }
+
+        // Function to calculate end serial number
+        function calculateEndSerialNo(startSerialNo, quantity) {
+            // Extract numeric and non-numeric parts from start serial number
+            var matches = startSerialNo.match(/^(\D*)(\d+)(.*)$/);
+            var nonNumericPart = matches[1] || ''; // If no non-numeric part, set it to an empty string
+            var numericPart = parseInt(matches[2]);
+            var remainingPart = matches[3] || ''; // If no remaining part, set it to an empty string
+
+            // Increment numeric part based on quantity
+            var endNumericPart = numericPart + quantity - 1;
+
+            // Concatenate numeric and non-numeric parts with remaining part to form end serial number
+            var endSerialNo = nonNumericPart + endNumericPart.toString() + remainingPart;
+
+            return endSerialNo;
+        }
+
+        // Trigger the function on page load
+        performAjaxCall();
+
+        // Bind the function to the change event of the dropdown
+        $("#MainItemId").change(function () {
+            performAjaxCall();
+        });
+
+        // Bind the function to the change event of the quantity field
+        $("#QuantityField").change(function () {
+            performAjaxCall();
+        });
+    });
+
+
+    </script>*@

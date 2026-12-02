@@ -1,4 +1,4 @@
-﻿@model ERPEntities.Unit
+﻿﻿@model ERPEntities.Unit
 
 @{
     ViewBag.Title = "Details";
@@ -201,46 +201,46 @@
 <link href="~/Content/ERPStyle.css" rel="stylesheet" type="text/css" />
 
 
-    <form id="TypeValidation" class="form-horizontal" action="#" method="">
-        <div class="row clearfix">
-            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                <div class="d-flex" style="margin-top:-20px">
-                    <h4 class="route-path1 d-none d-sm-block">Inventory </h4>
-                    <h4 class="route-path2 " onclick="location.href='@Url.Action("Index","Unit")'">Unit Master</h4>
-                    <h4 class="route-path3" onclick="location.reload()">Details</h4>
-                </div>
-                <br />
-                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-                <div class="panel panel-default outer-main-container">
-                    <div class=" main-heading">
-                        <div class=" d-flex ">
-                            <i class="material-icons" style="font-size: 32px; margin-right: 10px;">info</i>
-                            Unit Details
-                            <i class="material-icons cross-btn" onclick="history.back()">cancel</i>
-                        </div>
+<form id="TypeValidation" class="form-horizontal" action="#" method="">
+    <div class="row clearfix">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="d-flex" style="margin-top:-20px">
+                <h4 class="route-path1 d-none d-sm-block">Inventory </h4>
+                <h4 class="route-path2 " onclick="location.href='@Url.Action("Index","Unit")'">Unit Master</h4>
+                <h4 class="route-path3" onclick="location.reload()">Details</h4>
+            </div>
+            <br />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <div class="panel panel-default outer-main-container">
+                <div class=" main-heading">
+                    <div class=" d-flex ">
+                        <i class="material-icons" style="font-size: 32px; margin-right: 10px;">info</i>
+                        Unit Details
+                        <i class="material-icons cross-btn" onclick="history.back()">cancel</i>
                     </div>
-                    <div class="" style="padding-inline:20px">
-                        <fieldset class="dshapefieldset">
-                            <div class="form-group row mx-0">
-                                <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xxl-2">
-                                    <label id="label">Unit Short Form :</label>
-                                    @Html.EditorFor(model => model.UnitType, new { htmlAttributes = new { disabled = "disabled", @class = "form-control bg-light fs-4 pl-3 input-text-box", style = "height:35px" } })
-                                    @Html.ValidationMessageFor(model => model.UnitType, "", new { @class = "text-danger" })
-                                </div>
-                                <div class="col-12 col-sm-6 col-md-5 col-lg-4 col-xxl-2">
-                                    <label id="label">Unit Name :</label>
-                                    @Html.EditorFor(model => model.UnitName, new { htmlAttributes = new { disabled = "disabled", @class = "form-control bg-light fs-4 pl-3 input-text-box", style = "height:35px" } })
-                                    @Html.ValidationMessageFor(model => model.UnitName, "", new { @class = "text-danger" })
-                                </div>
+                </div>
+                <div class="" style="padding-inline:20px">
+                    <fieldset class="dshapefieldset">
+                        <div class="form-group row mx-0">
+                            <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xxl-2">
+                                <label id="label">Unit Short Form :</label>
+                                @Html.EditorFor(model => model.UnitType, new { htmlAttributes = new { disabled = "disabled", @class = "form-control bg-light fs-4 pl-3 input-text-box", style = "height:35px" } })
+                                @Html.ValidationMessageFor(model => model.UnitType, "", new { @class = "text-danger" })
                             </div>
-                        </fieldset>
-                        <div class="form-group row ">
-                            <div class="col-md-2 col-lg-2 col-sm-4 px-2">
-                                <input type="button" value="Close" class=" btn btn-success btn-round create-bttn custo-inner" style="outline:none" onclick="history.back()" />
+                            <div class="col-12 col-sm-6 col-md-5 col-lg-4 col-xxl-2">
+                                <label id="label">Unit Name :</label>
+                                @Html.EditorFor(model => model.UnitName, new { htmlAttributes = new { disabled = "disabled", @class = "form-control bg-light fs-4 pl-3 input-text-box", style = "height:35px" } })
+                                @Html.ValidationMessageFor(model => model.UnitName, "", new { @class = "text-danger" })
                             </div>
+                        </div>
+                    </fieldset>
+                    <div class="form-group row ">
+                        <div class="col-md-2 col-lg-2 col-sm-4 px-2">
+                            <input type="button" value="Close" class=" btn btn-success btn-round create-bttn custo-inner" style="outline:none" onclick="history.back()" />
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </form>
+    </div>
+</form>
